@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Памятки из роликов</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+@font-face { font-family: Golos; src: url('../../assets/fonts/golos-text-cyrillic.woff2') format('woff2'); unicode-range: U+0400-04FF; font-weight: 400 900; font-display: swap; }
+@font-face { font-family: Golos; src: url('../../assets/fonts/golos-text-latin.woff2') format('woff2'); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: Prata; src: url('../../assets/fonts/prata-cyrillic.woff2') format('woff2'); unicode-range: U+0400-04FF; font-display: swap; }
+:root {
+  --bg: var(--tg-theme-bg-color, #f6f4ef);
+  --bg2: var(--tg-theme-secondary-bg-color, #ece8df);
+  --ink: var(--tg-theme-text-color, #1c1a17);
+  --muted: var(--tg-theme-hint-color, #8a857c);
+  --card: var(--tg-theme-section-bg-color, #ffffff);
+  --accent: #ff6b2c;
+  --eng: #f59e0b; --biz: #10b981; --edu: #ec4899; --ev: #7c5cff;
+  --r: 18px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html, body { background: var(--bg); color: var(--ink); font-family: Golos, -apple-system, system-ui, sans-serif; }
+body { padding: 18px 16px calc(28px + env(safe-area-inset-bottom)); max-width: 640px; margin: 0 auto; }
+.kicker { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
+h1 { font-family: Prata, Georgia, serif; font-weight: 400; font-size: 30px; line-height: 1.08; margin: 6px 0 6px; }
+.lead { color: var(--muted); font-size: 14px; line-height: 1.4; }
+.search { margin: 16px 0 12px; position: relative; }
+.search input { width: 100%; border: 0; outline: 0; background: var(--bg2); color: var(--ink); font: inherit; font-size: 15px;
+  padding: 12px 14px 12px 40px; border-radius: 14px; }
+.search svg { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); opacity: .5; }
+.tabs { display: flex; gap: 8px; overflow-x: auto; margin: 0 -16px 16px; padding: 0 16px 2px; scrollbar-width: none; }
+.tabs::-webkit-scrollbar { display: none; }
+.tab { flex: none; border: 0; font: inherit; font-size: 14px; font-weight: 600; padding: 9px 14px; border-radius: 999px;
+  background: var(--bg2); color: var(--ink); display: flex; align-items: center; gap: 7px; transition: transform .15s, background .2s; }
+.tab i { width: 8px; height: 8px; border-radius: 50%; background: var(--c, var(--accent)); }
+.tab.on { background: var(--ink); color: var(--bg); }
+.tab:active { transform: scale(.96); }
+.hero { display: grid; grid-template-columns: 112px 1fr; gap: 14px; align-items: center; background: var(--card); border-radius: 22px;
+  padding: 12px; margin-bottom: 18px; box-shadow: 0 8px 30px rgb(0 0 0 / .07); position: relative; overflow: hidden; }
+.hero::after { content: ""; position: absolute; inset: auto -40px -60px auto; width: 180px; height: 180px; border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(255 107 44 / .22), transparent); pointer-events: none; }
+.hero img { width: 112px; aspect-ratio: 9/16; object-fit: cover; border-radius: 14px; display: block; }
+.hero .new { display: inline-block; background: var(--accent); color: #fff; font-size: 11px; font-weight: 800; letter-spacing: .08em;
+  text-transform: uppercase; padding: 4px 9px; border-radius: 999px; }
+.hero h2 { font-family: Prata, Georgia, serif; font-weight: 400; font-size: 21px; line-height: 1.15; margin: 8px 0 6px; }
+.hero p { font-size: 13px; color: var(--muted); line-height: 1.35; }
+.btn { margin-top: 10px; border: 0; font: inherit; font-weight: 700; font-size: 14px; background: var(--ink); color: var(--bg);
+  padding: 10px 14px; border-radius: 12px; }
+.sec-title { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: .08em; color: var(--muted); margin: 22px 0 10px; }
+.sec-title i { width: 10px; height: 10px; border-radius: 3px; background: var(--c); }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.card { background: var(--card); border-radius: var(--r); overflow: hidden; text-align: left; border: 0; font: inherit; color: inherit;
+  box-shadow: 0 4px 18px rgb(0 0 0 / .06); display: flex; flex-direction: column; transition: transform .15s;
+  animation: up .35s both; }
+.card:active { transform: scale(.97); }
+.card .cv { position: relative; aspect-ratio: 3/4; overflow: hidden; background: var(--bg2); }
+.card .cv img { width: 100%; height: 133%; object-fit: cover; object-position: top; display: block; }
+.card .word { position: absolute; left: 8px; bottom: 8px; background: rgb(255 255 255 / .94); color: #1c1a17; font-size: 11px;
+  font-weight: 800; letter-spacing: .06em; padding: 4px 8px; border-radius: 8px; border-left: 3px solid var(--c); }
+.card .bd { padding: 10px 11px 12px; }
+.card h3 { font-size: 14px; line-height: 1.25; font-weight: 700; }
+.card p { font-size: 12px; color: var(--muted); line-height: 1.3; margin-top: 4px; display: -webkit-box; -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical; overflow: hidden; }
+.course { background: linear-gradient(135deg, #7c5cff, #ff6b2c); color: #fff; border-radius: 22px; padding: 18px; border: 0;
+  font: inherit; text-align: left; width: 100%; margin-bottom: 12px; box-shadow: 0 10px 30px rgb(124 92 255 / .3);
+  display: block; transition: transform .15s; animation: up .35s both; }
+.course:nth-of-type(2n) { background: linear-gradient(135deg, #0ea5e9, #10b981); box-shadow: 0 10px 30px rgb(14 165 233 / .28); }
+.course:active { transform: scale(.98); }
+.course small { font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; opacity: .85; }
+.course h3 { font-family: Prata, Georgia, serif; font-weight: 400; font-size: 22px; margin: 6px 0; }
+.course p { font-size: 13px; line-height: 1.4; opacity: .92; }
+.course span { display: inline-block; margin-top: 12px; background: #fff; color: #1c1a17; font-weight: 700; font-size: 14px;
+  padding: 9px 14px; border-radius: 12px; }
+.empty { color: var(--muted); text-align: center; padding: 40px 0; font-size: 14px; }
+.foot { margin-top: 28px; text-align: center; font-size: 12px; color: var(--muted); }
+.foot a { color: inherit; }
+@keyframes up { from { opacity: 0; transform: translateY(10px); } }
+@media (prefers-reduced-motion: reduce) { .card, .course { animation: none; } }
+</style>
+</head>
+<body>
+<div class="kicker">Алексей Зотов · ИИ-агенты</div>
+<h1>Памятки из роликов</h1>
+<p class="lead">Бесплатно. Нажмите карточку, и бот пришлёт PDF прямо в чат.</p>
+<label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+<input id="q" type="search" placeholder="Найти памятку или слово" autocomplete="off"></label>
+<nav class="tabs" id="tabs"></nav>
+<main id="list"></main>
+<div class="foot">Вопрос или своя задача? <a href="https://t.me/Aleksei_Zotov" id="me">Написать Алексею</a></div>
+<script>
+const D = {"items": [{"id": "uchitel", "word": "УЧИТЕЛЬ", "title": "15 часов учителю", "desc": "4 готовых поручения агенту, правила для журнала и запись на курс для учителей.", "pages": 7}, {"id": "profil", "word": "ПРОФИЛЬ", "title": "Профиль земли с ИИ-агентом", "desc": "Подготовка папки, готовое задание агенту, проверка отметок и чего не ждать с первого раза.", "pages": 7}, {"id": "sravni", "word": "СРАВНИ", "title": "Dots или свой агент", "desc": "Таблица задач, 4 вопроса перед выбором, честная граница и готовое задание, чтобы разложить свои задачи.", "pages": 7}, {"id": "proverj", "word": "ПРОВЕРЬ", "title": "Проверь решение до кредита", "desc": "Фраза агенту, что он спросит, шкала нагрузки и как проверять не только кредиты.", "pages": 7}, {"id": "obyasni", "word": "ОБЪЯСНИ", "title": "Объясни, а не реши", "desc": "Как сфотографировать задачу, 5 готовых фраз агенту и как проверить самого ИИ.", "pages": 7}, {"id": "menu", "word": "МЕНЮ", "title": "Меню на неделю по бюджету", "desc": "Три вопроса, готовое задание агенту, как проверить меню и список, ритм недели.", "pages": 7}, {"id": "dopusk", "word": "ДОПУСК", "title": "Итоговое собеседование 2027", "desc": "Как устроен зачёт, как записать ответ, готовое задание агенту, как проверить разбор и неделя тренировок.", "pages": 7}, {"id": "razdatka", "word": "РАЗДАТКА", "title": "Раздатка на урок", "desc": "Что дать агенту, готовое задание, как проверить лист и как напечатать вдвое меньше бумаги.", "pages": 7}, {"id": "akt", "word": "АКТ", "title": "Акт сверки WB: 15 дней", "desc": "Сроки из оферты, что собрать, готовое задание для агента, три частых расхождения и что проверить самому.", "pages": 7}, {"id": "kabinet", "word": "КАБИНЕТ", "title": "Кабинет WB: где теряются деньги", "desc": "Какие отчёты выгрузить, готовое задание для агента, четыре утечки, которые он должен найти, и что проверить самому.", "pages": 7}, {"id": "sverka", "word": "СВЕРКА", "title": "Сверка счёта поставщика", "desc": "Готовое задание для агента, шесть расхождений, которые он должен ловить, пример его ответа и что проверять самому.", "pages": 7}, {"id": "shema", "word": "СХЕМА", "title": "Однолинейка одной кнопкой", "desc": "Что делает команда, как поставить и как такую же сделать под свой стандарт. Сам файл команды и образец таблицы пришлю в Telegram, напишите туда слово СХЕМА: t.me/Aleksei_Zotov", "pages": 7}, {"id": "artikul", "word": "АРТИКУЛ", "title": "Артикулы в спецификацию", "desc": "Готовое задание для агента, три правила, которые снимают повторные ошибки, и что проверять самому.", "pages": 7}, {"id": "dokumenty", "word": "ДОКУМЕНТЫ", "title": "Документы потока ДПО", "desc": "Все документы потока от зачисления до отчисления, 5 мест, где в них чаще всего расходятся данные, и как это собирается само.", "pages": 6}, {"id": "knopka", "word": "КНОПКА", "title": "Первая кнопка в Автокаде", "desc": "Умный блок, готовое задание для агента, как загрузить программу в Автокад и повесить на кнопку. Плюс три задания для следующих кнопок.", "pages": 8}], "secs": [{"id": "eng", "title": "Инженерам и проектировщикам", "ids": ["knopka", "artikul", "shema", "sverka", "profil"]}, {"id": "biz", "title": "Бизнесу и селлерам", "ids": ["kabinet", "akt", "dokumenty", "sravni", "proverj"]}, {"id": "edu", "title": "Учителям и родителям", "ids": ["uchitel", "razdatka", "dopusk", "obyasni", "menu"]}, {"id": "ev", "title": "Эфир и курсы", "ids": []}], "courses": [{"id": "uchitel", "title": "Курс для учителей", "offer": "Собираю простой курс для учителей: как поставить ИИ-агента и отдать ему карточки, план недели, презентации и журнал. Каждый шаг на экране, на ваших задачах, без программирования."}, {"id": "efir", "title": "Следующий эфир", "offer": "Онлайн-эфир \"Первая задача для ИИ-агента\": вживую разбираю ваши задачи и показываю, как отдать их агенту. Дату назначу, как только наберётся группа."}], "bot": "eza_materials_bot"};
+const tg = window.Telegram && Telegram.WebApp;
+if (tg) { tg.ready(); tg.expand(); }
+const COL = { eng: 'var(--eng)', biz: 'var(--biz)', edu: 'var(--edu)', ev: 'var(--ev)' };
+const secOf = {}; D.secs.forEach(s => s.ids.forEach(id => secOf[id] = s.id));
+const byId = Object.fromEntries(D.items.map(i => [i.id, i]));
+let tab = 'all', q = '';
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+function go(start) {
+  if (tg) { tg.HapticFeedback && tg.HapticFeedback.impactOccurred('light'); tg.openTelegramLink('https://t.me/' + D.bot + '?start=' + start); setTimeout(() => tg.close(), 300); }
+  else location.href = 'https://t.me/' + D.bot + '?start=' + start;
+}
+function card(i, n) {
+  const c = COL[secOf[i.id]] || 'var(--accent)';
+  return `<button class="card" style="--c:${c};animation-delay:${n * 30}ms" onclick="go('${i.id}')">
+    <div class="cv"><img src="c/${i.id}.jpg" alt="" loading="lazy"><span class="word">${esc(i.word)}</span></div>
+    <div class="bd"><h3>${esc(i.title)}</h3><p>${esc(i.desc || (i.pages + ' стр.'))}</p></div></button>`;
+}
+function courses() {
+  return D.courses.map((k, n) => `<button class="course" style="animation-delay:${n * 40}ms" onclick="go('course_${k.id}')">
+    <small>Лист ожидания</small><h3>${esc(k.title)}</h3><p>${esc(k.offer)}</p><span>Записаться</span></button>`).join('');
+}
+function render() {
+  const L = document.getElementById('list'); let h = '';
+  const match = i => !q || (i.word + ' ' + i.title + ' ' + i.desc).toLowerCase().includes(q);
+  if (tab === 'all' && !q && D.items.length) {
+    const n = D.items[0];
+    h += `<div class="hero"><img src="c/${n.id}.jpg" alt=""><div><span class="new">Новое</span><h2>${esc(n.title)}</h2>
+      <p>${esc(n.desc)}</p><button class="btn" onclick="go('${n.id}')">Получить памятку</button></div></div>`;
+  }
+  const secs = tab === 'all' ? D.secs : D.secs.filter(s => s.id === tab);
+  let any = false;
+  secs.forEach(s => {
+    const its = s.ids.map(id => byId[id]).filter(Boolean).filter(match);
+    const isEv = s.id === 'ev';
+    if (isEv && (q || !D.courses.length)) return;
+    if (!isEv && !its.length) return;
+    any = true;
+    h += `<div class="sec-title" style="--c:${COL[s.id]}"><i></i>${esc(s.title)}</div>`;
+    h += isEv ? courses() : `<div class="grid">${its.map(card).join('')}</div>`;
+  });
+  if (!any) h += `<div class="empty">Ничего не нашлось. Попробуйте другое слово.</div>`;
+  L.innerHTML = h;
+}
+const T = document.getElementById('tabs');
+T.innerHTML = [`<button class="tab on" data-t="all">Все</button>`].concat(D.secs.map(s =>
+  `<button class="tab" data-t="${s.id}" style="--c:${COL[s.id]}"><i></i>${esc(s.title.replace(' и проектировщикам', '').replace(' и селлерам', ''))}</button>`)).join('');
+T.onclick = e => { const b = e.target.closest('.tab'); if (!b) return; tab = b.dataset.t;
+  T.querySelectorAll('.tab').forEach(x => x.classList.toggle('on', x === b)); tg && tg.HapticFeedback && tg.HapticFeedback.selectionChanged(); render(); };
+document.getElementById('q').oninput = e => { q = e.target.value.trim().toLowerCase(); render(); };
+document.getElementById('me').onclick = e => { if (tg) { e.preventDefault(); tg.openTelegramLink('https://t.me/Aleksei_Zotov'); } };
+render();
+</script>
+</body>
+</html>
