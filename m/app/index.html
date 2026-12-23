@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Памятки из роликов</title>
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="tg.js"></script>
 <style>
 @font-face { font-family: Golos; src: url('../../assets/fonts/golos-text-cyrillic.woff2') format('woff2'); unicode-range: U+0400-04FF; font-weight: 400 900; font-display: swap; }
 @font-face { font-family: Golos; src: url('../../assets/fonts/golos-text-latin.woff2') format('woff2'); font-weight: 400 900; font-display: swap; }
@@ -91,6 +91,7 @@ h1 { font-family: Prata, Georgia, serif; font-weight: 400; font-size: 30px; line
 <div class="foot">Вопрос или своя задача? <a href="https://t.me/Aleksei_Zotov" id="me">Написать Алексею</a></div>
 <script>
 const D = {"items": [{"id": "uchitel", "word": "УЧИТЕЛЬ", "title": "15 часов учителю", "desc": "4 готовых поручения агенту, правила для журнала и запись на курс для учителей.", "pages": 7}, {"id": "profil", "word": "ПРОФИЛЬ", "title": "Профиль земли с ИИ-агентом", "desc": "Подготовка папки, готовое задание агенту, проверка отметок и чего не ждать с первого раза.", "pages": 7}, {"id": "sravni", "word": "СРАВНИ", "title": "Dots или свой агент", "desc": "Таблица задач, 4 вопроса перед выбором, честная граница и готовое задание, чтобы разложить свои задачи.", "pages": 7}, {"id": "proverj", "word": "ПРОВЕРЬ", "title": "Проверь решение до кредита", "desc": "Фраза агенту, что он спросит, шкала нагрузки и как проверять не только кредиты.", "pages": 7}, {"id": "obyasni", "word": "ОБЪЯСНИ", "title": "Объясни, а не реши", "desc": "Как сфотографировать задачу, 5 готовых фраз агенту и как проверить самого ИИ.", "pages": 7}, {"id": "menu", "word": "МЕНЮ", "title": "Меню на неделю по бюджету", "desc": "Три вопроса, готовое задание агенту, как проверить меню и список, ритм недели.", "pages": 7}, {"id": "dopusk", "word": "ДОПУСК", "title": "Итоговое собеседование 2027", "desc": "Как устроен зачёт, как записать ответ, готовое задание агенту, как проверить разбор и неделя тренировок.", "pages": 7}, {"id": "razdatka", "word": "РАЗДАТКА", "title": "Раздатка на урок", "desc": "Что дать агенту, готовое задание, как проверить лист и как напечатать вдвое меньше бумаги.", "pages": 7}, {"id": "akt", "word": "АКТ", "title": "Акт сверки WB: 15 дней", "desc": "Сроки из оферты, что собрать, готовое задание для агента, три частых расхождения и что проверить самому.", "pages": 7}, {"id": "kabinet", "word": "КАБИНЕТ", "title": "Кабинет WB: где теряются деньги", "desc": "Какие отчёты выгрузить, готовое задание для агента, четыре утечки, которые он должен найти, и что проверить самому.", "pages": 7}, {"id": "sverka", "word": "СВЕРКА", "title": "Сверка счёта поставщика", "desc": "Готовое задание для агента, шесть расхождений, которые он должен ловить, пример его ответа и что проверять самому.", "pages": 7}, {"id": "shema", "word": "СХЕМА", "title": "Однолинейка одной кнопкой", "desc": "Что делает команда, как поставить и как такую же сделать под свой стандарт. Сам файл команды и образец таблицы пришлю в Telegram, напишите туда слово СХЕМА: t.me/Aleksei_Zotov", "pages": 7}, {"id": "artikul", "word": "АРТИКУЛ", "title": "Артикулы в спецификацию", "desc": "Готовое задание для агента, три правила, которые снимают повторные ошибки, и что проверять самому.", "pages": 7}, {"id": "dokumenty", "word": "ДОКУМЕНТЫ", "title": "Документы потока ДПО", "desc": "Все документы потока от зачисления до отчисления, 5 мест, где в них чаще всего расходятся данные, и как это собирается само.", "pages": 6}, {"id": "knopka", "word": "КНОПКА", "title": "Первая кнопка в Автокаде", "desc": "Умный блок, готовое задание для агента, как загрузить программу в Автокад и повесить на кнопку. Плюс три задания для следующих кнопок.", "pages": 8}], "secs": [{"id": "eng", "title": "Инженерам и проектировщикам", "ids": ["knopka", "artikul", "shema", "sverka", "profil"]}, {"id": "biz", "title": "Бизнесу и селлерам", "ids": ["kabinet", "akt", "dokumenty", "sravni", "proverj"]}, {"id": "edu", "title": "Учителям и родителям", "ids": ["uchitel", "razdatka", "dopusk", "obyasni", "menu"]}, {"id": "ev", "title": "Эфир и курсы", "ids": []}], "courses": [{"id": "uchitel", "title": "Курс для учителей", "offer": "Собираю простой курс для учителей: как поставить ИИ-агента и отдать ему карточки, план недели, презентации и журнал. Каждый шаг на экране, на ваших задачах, без программирования."}, {"id": "efir", "title": "Следующий эфир", "offer": "Онлайн-эфир \"Первая задача для ИИ-агента\": вживую разбираю ваши задачи и показываю, как отдать их агенту. Дату назначу, как только наберётся группа."}], "bot": "eza_materials_bot"};
+D.secs.sort((a, b) => (b.id === 'ev') - (a.id === 'ev'));
 const tg = window.Telegram && Telegram.WebApp;
 if (tg) { tg.ready(); tg.expand(); }
 const COL = { eng: 'var(--eng)', biz: 'var(--biz)', edu: 'var(--edu)', ev: 'var(--ev)' };
@@ -115,6 +116,9 @@ function courses() {
 function render() {
   const L = document.getElementById('list'); let h = '';
   const match = i => !q || (i.word + ' ' + i.title + ' ' + i.desc).toLowerCase().includes(q);
+  if (tab === 'all' && !q && D.courses.length) {
+    h += `<div class="sec-title" style="--c:${COL.ev};margin-top:4px"><i></i>Эфир и курсы</div>` + courses();
+  }
   if (tab === 'all' && !q && D.items.length) {
     const n = D.items[0];
     h += `<div class="hero"><img src="c/${n.id}.jpg" alt=""><div><span class="new">Новое</span><h2>${esc(n.title)}</h2>
@@ -125,7 +129,7 @@ function render() {
   secs.forEach(s => {
     const its = s.ids.map(id => byId[id]).filter(Boolean).filter(match);
     const isEv = s.id === 'ev';
-    if (isEv && (q || !D.courses.length)) return;
+    if (isEv && (q || !D.courses.length || tab === 'all')) return;
     if (!isEv && !its.length) return;
     any = true;
     h += `<div class="sec-title" style="--c:${COL[s.id]}"><i></i>${esc(s.title)}</div>`;
